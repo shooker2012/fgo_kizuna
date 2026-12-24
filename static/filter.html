@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>特性牵绊筛选 · 国服</title>
+  <link rel="stylesheet" href="./style.css?v=20261223d" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">功能一</p>
+        <h1>特性牵绊筛选</h1>
+        <p class="lead">勾选若干张“特定特性牵绊 +20%”礼装，立刻列出能吃到这些加成的从者。</p>
+        <p class="nav-row"><a href="./index.html">返回功能选择</a></p>
+      </div>
+      <div class="hero-side">
+        <div class="meta-card" id="metaCard">正在载入国服数据…</div>
+        <button class="btn" id="refreshBtn" type="button">同步最新国服数据</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>从者持有</h2>
+        <div class="panel-actions">
+          <button class="text-btn" id="ownAllServantsBtn" type="button">全部持有</button>
+          <button class="text-btn" id="clearServantsBtn" type="button">全部未持有</button>
+          <button class="text-btn hidden" id="undoServantOwnBtn" type="button">撤销上次批量操作</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="grow">
+          搜索从者
+          <input id="rosterSearch" type="search" placeholder="名称、编号或黑话，例如 呆毛" />
+        </label>
+        <label>
+          持有筛选
+          <select id="rosterOwnFilter">
+            <option value="">全部</option>
+            <option value="owned">仅持有</option>
+            <option value="unowned">仅未持有</option>
+            <option value="max">仅满绊</option>
+          </select>
+        </label>
+      </div>
+      <div class="roster-table" id="servantRoster"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>羁绊加成礼装</h2>
+        <div class="panel-actions">
+          <button class="text-btn" id="selectAllBtn" type="button">全选</button>
+          <button class="text-btn" id="clearBtn" type="button">清空</button>
+        </div>
+      </div>
+      <div class="ce-grid" id="ceGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="filters">
+        <label>
+          匹配方式
+          <select id="matchMode">
+            <option value="all">同时吃到所选全部加成</option>
+            <option value="any">吃到其中任意一张加成</option>
+          </select>
+        </label>
+        <label>
+          形态判定
+          <select id="formMode">
+            <option value="any">任一形态可吃到即列出</option>
+            <option value="all">仅列出所有形态都能吃到</option>
+          </select>
+        </label>
+        <label>
+          职阶
+          <select id="classFilter">
+            <option value="">全部职阶</option>
+          </select>
+        </label>
+        <label>
+          稀有度
+          <select id="rarityFilter">
+            <option value="">全部稀有度</option>
+            <option value="5">5星</option>
+            <option value="4">4星</option>
+            <option value="3">3星</option>
+            <option value="2">2星</option>
+            <option value="1">1星</option>
+            <option value="0">0星</option>
+          </select>
+        </label>
+        <label class="grow">
+          搜索从者
+          <input id="searchInput" type="search" placeholder="名称、编号或黑话，例如 呆毛 / 449" />
+        </label>
+      </div>
+      <div class="result-bar">
+        <div>
+          <strong id="resultCount">0</strong>
+          <span>名从者符合当前条件</span>
+          <span class="hint" id="resultHint"></span>
+        </div>
+        <div class="toggle-row">
+          <label class="check"><input id="showUnowned" type="checkbox" checked /> 显示未持有</label>
+          <label class="check"><input id="showMaxBond" type="checkbox" checked /> 显示满绊</label>
+        </div>
+      </div>
+      <div class="servant-grid" id="servantGrid"></div>
+    </section>
+  </div>
+  <script src="./aliases.js?v=20261223d"></script>
+  <script src="./common.js?v=20261223d"></script>
+  <script src="./filter.js?v=20261223d"></script>
+</body>
+</html>
